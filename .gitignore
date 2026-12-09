@@ -10,6 +10,6 @@ data/demo/
 data/synthetic/
 data/bhsig_bengali/
 data/downloads/
-# trained models (re-create with python -m src.baseline / python -m src.train)
-models/*.pt
-models/*.joblib
+# trained models (models/best.pt and models/svm.joblib are committed so the app can be deployed;
+# re-create them with python -m src.baseline / python -m src.train)
+models/crossval_tmp.pt

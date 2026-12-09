@@ -57,12 +57,11 @@ with st.sidebar:
     st.caption("Research demo: not suitable for legal, banking or other real decisions.")
 
 # ---- input -----------------------------------------------------------------------------------
-source = st.radio("Input", ["Use demo images", "Upload my own"], horizontal=True)
+demos = sorted(p.name for p in DEMO_DIR.glob("*.png"))
+# Demo images are real CEDAR signatures that are not redistributed with the code; without them only uploads work.
+options = ["Use demo images", "Upload my own"] if len(demos) >= 2 else ["Upload my own"]
+source = st.radio("Input", options, horizontal=True)
 if source == "Use demo images":
-    demos = sorted(p.name for p in DEMO_DIR.glob("*.png"))
-    if len(demos) < 2:
-        st.warning("No demo images found in data/demo/. Run `python data/prepare_real_data.py cedar`.")
-        st.stop()
     c1, c2 = st.columns(2)
     ref_name = c1.selectbox("Reference (genuine)", demos, index=demos.index("demo_A_reference.png")
                             if "demo_A_reference.png" in demos else 0)

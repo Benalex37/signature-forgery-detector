@@ -191,6 +191,22 @@ python -m pytest
 Both training scripts save their validation threshold, so the app works as soon as both have run. Results can
 differ very slightly on another machine, because the number of CPU threads changes floating-point rounding.
 
+## Deploy the app (Streamlit Community Cloud)
+
+The trained models (`models/svm.joblib`, `models/best.pt`, `models/thresholds.json`) are committed, so the app can
+run without training.
+
+1. Push this repository to GitHub.
+2. Go to <https://share.streamlit.io>, sign in with GitHub and click **Create app**.
+3. Pick the repository, branch `main` and main file `app.py`.
+4. Under **Advanced settings** choose **Python 3.11**, then click **Deploy**.
+
+Notes:
+- The demo images are real CEDAR signatures and are not stored in the repository, so a deployed app shows
+  **Upload my own** only. Locally, `python data/prepare_real_data.py cedar` adds the demo mode.
+- `requirements.txt` installs the CPU build of PyTorch and headless OpenCV, which keeps the install small.
+- The free tier has about 1 GB of memory. If the app runs out of memory, host it on Hugging Face Spaces instead.
+
 ## Detailed results
 
 Positive class = genuine. **FAR** = share of forgeries accepted, **FRR** = share of genuine signatures rejected,
@@ -344,7 +360,7 @@ src/predict.py             inference + explanations used by the app
 data/prepare_real_data.py  download + convert CEDAR / BHSig (checksum-pinned)
 data/generate_synthetic.py old synthetic data generator
 data/demo/                 6 CEDAR images from two TEST writers for the app's demo mode (made by step 1)
-models/                    trained models + validation thresholds (created by training)
+models/                    trained models + validation thresholds (committed so the app can be deployed)
 results/                   metrics, tables and plots from the commands above
 docs/                      screenshots
 tests/                     pytest suite
