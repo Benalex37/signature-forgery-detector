@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.streamlit/
+# datasets and downloads (re-create with the commands in the README)
+data/raw/
+# 6 CEDAR demo images, re-created by `python data/prepare_real_data.py cedar` (not redistributed)
+data/demo/
+data/synthetic/
+data/bhsig_bengali/
+data/downloads/
+# trained models (re-create with python -m src.baseline / python -m src.train)
+models/*.pt
+models/*.joblib

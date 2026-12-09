@@ -1,0 +1,4 @@
+,share_borderline,accuracy_borderline,accuracy_other
+Siamese CNN,0.1752,0.5412,0.7301
+SVM (HOG),0.1836,0.3656,0.5656
+Combined,0.2561,0.5552,0.7351

@@ -1,0 +1,7 @@
+,,accuracy,roc_auc,far,frr,eer
+SVM (HOG),1 reference(s),0.7833,0.8768,0.1333,0.3,0.2083
+Siamese CNN,1 reference(s),0.79,0.876,0.1967,0.2233,0.2067
+SVM (HOG),3 reference(s),0.8267,0.9113,0.1733,0.1733,0.1733
+Siamese CNN,3 reference(s),0.8517,0.9107,0.1267,0.17,0.1517
+SVM (HOG),5 reference(s),0.8233,0.91,0.2,0.1533,0.1917
+Siamese CNN,5 reference(s),0.845,0.9182,0.1267,0.1833,0.1433
